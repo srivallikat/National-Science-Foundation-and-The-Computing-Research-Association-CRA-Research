@@ -40,7 +40,7 @@ Example:
 
 ---
 
-# PART 2 — The agent does NOT magically know that the reward would be +8 or that the next state would be sluggish at the gym
+# PART 2 — The agent does NOT magically know that the reward would be +8 or that the next state would be sluggish at the gym (these things come from the envirnoment/reward definition and state to state transition is a whole other field)
 
 The Markov idea is more subtle than:
 
