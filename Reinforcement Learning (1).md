@@ -42,62 +42,7 @@ Example:
 
 # PART 2 — The agent does NOT magically know that the reward would be +8 or that the next state would be sluggish at the gym
 
-
-
----
-
-# Learned reward model
-
-The agent may learn:
-
-
-![image](https://hackmd.io/_uploads/rJ4ncsveGe.png)
-
-which predicts immediate reward.
-
-Example:
-
-| State  | Action        | Predicted Reward |
-| ------ | ------------- | ---------------- |
-| hungry | fried chicken | +8               |
-| hungry | salad         | +5               |
-
-This can be trained from experience data like:
-
-| state  | action        | observed reward |
-| ------ | ------------- | --------------- |
-| hungry | fried chicken | 8               |
-| hungry | salad         | 5               |
-
-So **supervised-style** learning can absolutely exist inside RL systems.
-
----
-
-# Learned transition model
-
-The agent may ALSO learn:
-
-![image](https://hackmd.io/_uploads/B1Z-ijvlGe.png)
-
-
-Example:
-
-| State  | Action        | Predicted Next State |
-| ------ | ------------- | -------------------- |
-| hungry | fried chicken | sluggish gym         |
-| hungry | salad         | energized gym        |
-
-Again this can be learned from experience trajectories.
-
-This led me to another realization:
-
-if I observe “sluggish gym,” that state actually DOES implicitly contain information about previous actions because the model learned that fried chicken often leads there.
-
-So yes:
-
-* sluggish gym statistically encodes evidence about the previous food choice.
-
-However, the Markov idea is more subtle than:
+The Markov idea is more subtle than:
 
 > “the state contains no history.”
 
